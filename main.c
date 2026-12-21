@@ -1,15 +1,23 @@
 #include <stdio.h>
 
-int f(int a, int b)
+int combination(int total, int selected)
 {
-    if (b == 0 || b == a) return 1;
-    return f(a - 1, b - 1) + f(a - 1, b);
+    // 何も選ばない場合、または全部選ぶ場合
+    if (selected == 0 || selected == total)
+        return 1;
+
+    // パスカルの公式を用いて再帰的に計算する
+    return combination(total - 1, selected - 1)
+         + combination(total - 1, selected);
 }
 
 int main(void)
 {
-    int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
-    printf("%d\n", f(x, y));
+    int total, selected;
+
+    scanf("%d %d", &total, &selected);
+
+    printf("%d\n", combination(total, selected));
+
     return 0;
 }
